@@ -1,0 +1,136 @@
+[
+  {
+    "id": 1,
+    "name": "iPhone 15 Pro",
+    "description": "Titanyum gövde, A17 Pro işlemci ve 48 MP ana kamerayla gelen akıllı telefon.",
+    "price": 999,
+    "category": "Telefon",
+    "image": "assets/images/iphone.png",
+    "material": "Titanyum · cam"
+  },
+  {
+    "id": 2,
+    "name": "iPhone 15",
+    "description": "Dynamic Island, A16 Bionic ve USB-C bağlantısına sahip akıllı telefon.",
+    "price": 799,
+    "category": "Telefon",
+    "image": "assets/images/iphone_pink.png",
+    "material": "Alüminyum · renkli cam"
+  },
+  {
+    "id": 8,
+    "name": "MacBook Air 15\"",
+    "description": "15 inç Liquid Retina ekranı ve ince gövdesiyle taşınabilir dizüstü bilgisayar.",
+    "price": 1299,
+    "category": "Bilgisayar",
+    "image": "assets/images/macbook_air.png",
+    "material": "Alüminyum · cam"
+  },
+  {
+    "id": 12,
+    "name": "iPad Air",
+    "description": "Günlük işler ve çizim için hafif tablet.",
+    "price": 599,
+    "category": "Tablet",
+    "image": "assets/images/ipad_air.png",
+    "material": "Alüminyum · cam"
+  },
+  {
+    "id": 14,
+    "name": "Apple Watch Ultra 2",
+    "description": "Açık hava sporlarına yönelik dayanıklı akıllı saat.",
+    "price": 799,
+    "category": "Aksesuar",
+    "image": "assets/images/watch.png",
+    "material": "Titanyum · dokuma kordon"
+  },
+  {
+    "id": 17,
+    "name": "AirPods Pro (2nd Gen)",
+    "description": "Aktif gürültü engelleme ve şeffaf mod sunan kablosuz kulaklık.",
+    "price": 249,
+    "category": "Aksesuar",
+    "image": "assets/images/airpods.png",
+    "material": "Parlak polimer · silikon"
+  },
+  {
+    "id": 21,
+    "name": "Taşınabilir radyo",
+    "category": "Ses",
+    "description": "Işıklı ön panel, metal hoparlör ızgaraları ve taşıma sapıyla kompakt stereo radyo.",
+    "material": "Metal ızgara · kalıplanmış gövde",
+    "price": 189,
+    "image": "assets/studio/posters/boombox.webp",
+    "credit": "BoomBox · Microsoft\nCC0 · https://creativecommons.org/publicdomain/zero/1.0/\n\nhttps://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/BoomBox\n\nDokular mobil cihazlar için yeniden kodlandı. Önizlemeler bu modelden üretildi."
+  },
+  {
+    "id": 22,
+    "name": "Körüklü kamera",
+    "category": "Fotoğraf",
+    "description": "Katlanır körük, ahşap taşıyıcı ve pirinç objektif, erken dönem stüdyo fotoğrafçılığının parçalarını bir araya getiriyor.",
+    "material": "Ahşap · körük · pirinç",
+    "price": 480,
+    "image": "assets/studio/posters/camera.webp",
+    "credit": "AntiqueCamera · Maximillan Kamps / UX3D\nCC0 · https://creativecommons.org/publicdomain/zero/1.0/\n\nhttps://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/AntiqueCamera\n\nDokular mobil cihazlar için yeniden kodlandı. Önizlemeler bu modelden üretildi."
+  },
+  {
+    "id": 23,
+    "name": "Dokuma sandalye",
+    "category": "Mobilya",
+    "description": "Kavisli sırtlık, ince ahşap ayaklar ve dokulu döşeme. Modeli döndürerek kumaşın ışığı nasıl tuttuğunu incele.",
+    "material": "Dokuma kumaş · ahşap",
+    "price": 320,
+    "image": "assets/studio/posters/chair.webp",
+    "credit": "SheenChair · Eric Chadwick / Wayfair\nCC0 · https://creativecommons.org/publicdomain/zero/1.0/\n\nhttps://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/SheenChair\n\nDokular mobil cihazlar için yeniden kodlandı. Önizlemeler bu modelden üretildi."
+  },
+  {
+    "id": 24,
+    "name": "Atölye apliği",
+    "category": "Aydınlatma",
+    "description": "Kavisli askıya takılan geniş metal şapka, cilalı yüzeyin yönlü yansımalarını ortaya çıkarıyor.",
+    "material": "Fırçalanmış metal",
+    "price": 145,
+    "image": "assets/studio/posters/barn-lamp.webp",
+    "credit": "AnisotropyBarnLamp · Eric Chadwick / Wayfair\nCC BY 4.0 · https://creativecommons.org/licenses/by/4.0/\n\nhttps://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/AnisotropyBarnLamp\n\nDokular mobil cihazlar için yeniden kodlandı. Önizlemeler bu modelden üretildi."
+  },
+  {
+    "id": 25,
+    "name": "Kadife kanepe",
+    "category": "Mobilya",
+    "description": "Dolu minderler ve ince ayaklar. Kadife kaplamanın tonu, yüzeye baktığın açıyla birlikte değişiyor.",
+    "material": "Kadife · metal",
+    "price": 880,
+    "image": "assets/studio/posters/sofa.webp",
+    "credit": "GlamVelvetSofa · Eric Chadwick / Wayfair\nCC BY 4.0 · https://creativecommons.org/licenses/by/4.0/\n\nhttps://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/GlamVelvetSofa\n\nDokular mobil cihazlar için yeniden kodlandı. Önizlemeler bu modelden üretildi."
+  },
+  {
+    "id": 26,
+    "name": "Prizma lamba",
+    "category": "Aydınlatma",
+    "description": "Renkleri görüş açısına göre değişen cam yüzey, ışığın ince katmanlardan nasıl yansıdığını gösteriyor.",
+    "material": "Yanardöner cam · metal",
+    "price": 210,
+    "image": "assets/studio/posters/prism.webp",
+    "credit": "IridescenceLamp · Eric Chadwick / Wayfair\nCC BY 4.0 · https://creativecommons.org/licenses/by/4.0/\n\nhttps://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/IridescenceLamp\n\nDokular mobil cihazlar için yeniden kodlandı. Önizlemeler bu modelden üretildi."
+  },
+  {
+    "id": 27,
+    "name": "Örgü koşu ayakkabısı",
+    "category": "Giyim",
+    "description": "Örgü üst saya, bağcık kanalları ve katmanlı taban bir spor ayakkabısının yapısını görünür kılıyor.",
+    "material": "Örgü saya · kauçuk taban",
+    "price": 110,
+    "image": "assets/studio/posters/shoe.webp",
+    "credit": "MaterialsVariantsShoe · Shopify\nCC BY 4.0 · https://creativecommons.org/licenses/by/4.0/\n\nhttps://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/MaterialsVariantsShoe\n\nDokular mobil cihazlar için yeniden kodlandı. Önizlemeler bu modelden üretildi."
+  },
+  {
+    "id": 28,
+    "name": "Kronograf",
+    "category": "Aksesuar",
+    "description": "Alt kadranları, yan iticileri ve işlenmiş kasasıyla analog kronograf. Kadrana yaklaşarak indeksleri incele.",
+    "material": "Metal kasa · cam",
+    "price": 395,
+    "image": "assets/studio/posters/chrono.webp",
+    "credit": "ChronographWatch · Eric Chadwick / Darmstadt Graphics Group\nCC BY 4.0 · https://creativecommons.org/licenses/by/4.0/\n\nhttps://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/ChronographWatch\n\nDokular mobil cihazlar için yeniden kodlandı. Önizlemeler bu modelden üretildi."
+  }
+]

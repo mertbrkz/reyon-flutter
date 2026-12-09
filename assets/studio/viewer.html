@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' blob:; worker-src 'self' blob:; font-src 'self'; object-src 'none'">
+<title>Reyon · 3B ürün stüdyosu</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#191d21;color:#f4eee5;font:13px system-ui,sans-serif}
+body{--glow:#baa18a;display:flex;flex-direction:column}
+.stage{flex:1;min-height:0;position:relative;isolation:isolate;background:radial-gradient(ellipse at 50% 55%,color-mix(in srgb,var(--glow) 24%,#212429),#1a1e23 65%,#14171b)}
+.stage::after{content:"";position:absolute;pointer-events:none;inset:0;background:linear-gradient(90deg,#eaddc825 1px,transparent 1px) center / 24px 4px repeat-x;mask-image:linear-gradient(90deg,#000,transparent 25% 75%,#000)}
+.floor{position:absolute;top:76%;left:17%;width:66%;height:16%;border:1px solid #c6c9c41e;border-radius:50%;box-shadow:0 0 0 9px #bbb4a205,inset 0 0 45px #e5dad309;pointer-events:none}
+model-viewer,#still{position:absolute;inset:3% 2% 4%;width:96%;height:93%;background:transparent;outline-offset:-4px;--poster-color:transparent;--progress-bar-color:#87afff;--progress-bar-height:2px;--progress-mask:transparent;touch-action:none}
+#still{object-fit:contain;pointer-events:none}.label{position:absolute;inset:12px auto auto 14px;z-index:1;color:#dec7aa;font:600 10px ui-monospace,monospace;letter-spacing:2px;pointer-events:none}
+#spin{position:absolute;inset:0;display:grid;place-items:center;touch-action:none;cursor:grab}
+#frame{width:min(94vw,68vh);height:min(94vw,68vh);background-size:600% 400%;background-repeat:no-repeat}
+[hidden]{display:none!important}.controls{min-height:48px;display:flex;align-items:center;justify-content:center;gap:4px;background:#1a1e22;border-top:1px solid #34383d;flex:none}
+button{cursor:pointer;min-width:44px;min-height:44px;border:0;background:none;color:#e9e4db;border-radius:9px;font:600 13px system-ui,sans-serif;padding:0 9px}
+button:hover{background:#303439}button:active{background:#404042}button:focus-visible{outline:2px solid #87afff;outline-offset:-3px}
+#focus{position:absolute;right:10px;top:7px;border:1px solid #64605b;background:#22262be8;color:#e2ecff;padding:0 13px;border-radius:4px;font-size:12px}
+.sep{height:17px;width:1px;background:#515151;margin:0 4px}.zoom{font-size:19px}.status{position:absolute;bottom:5px;left:0;right:0;text-align:center;color:#e2d6c8;font-size:11px;pointer-events:none}
+#finish-switch{position:absolute;bottom:12px;right:12px;z-index:2;max-width:80%;display:flex;align-items:center;gap:6px;border:1px solid #566171;border-radius:4px;background:#17202cee;color:white;padding:5px 9px}#finish-switch select{color:white;background:#17202c;min-height:32px;border:0;font:inherit} body.day{background:#f4f4ef;color:#17202c}body.day .stage{background:radial-gradient(ellipse at 50% 46%,color-mix(in srgb,var(--glow) 32%,#edf0ed),#d4d8d6)}body.day .controls{background:#f5f5ee;border-color:#c7cbc7}body.day button{color:#17202c}body.day button:hover{background:#dbe1e4}body.day .label,body.day .status{color:#374452}body.day #focus,body.day #finish-switch,body.day #finish-switch select{background:#f5f5ef;color:#17202c;border-color:#929aa1}body.day .floor{border-color:#50607b32} </style></head>
+<body><div class="stage"><span class="label">360°</span><div class="floor"></div><img id="still" alt="">
+<model-viewer id="model" camera-controls disable-pan interaction-prompt="none" touch-action="none" shadow-intensity=".75" exposure="1.14" environment-image="studio.hdr" min-camera-orbit="auto 8deg 44%" max-camera-orbit="auto 171deg 155%" field-of-view="32deg"></model-viewer>
+<div id="spin" role="slider" aria-label="Ürünü döndür" aria-valuemin="0" aria-valuemax="359" tabindex="0" hidden><div id="frame"></div></div><button id="focus"></button><label id="finish-switch" hidden>Kaplama <select aria-label="Model kaplaması"></select></label><span class="status" id="status" role="status"></span></div>
+<div class="controls" aria-label="Kamera"><button data-angle="0">Ön</button><button data-angle="180">Arka</button><span class="sep"></span><button class="zoom" id="minus" aria-label="Uzaklaştır">−</button><button class="zoom" id="plus" aria-label="Yakınlaştır">+</button><span class="sep"></span><button id="reset" aria-label="İlk açıya dön">Sıfırla</button></div>
+<script>
+const finishes={'phone-pro':['iPhone 15 Pro','#baab90',-28,80,180],'phone-pink':['iPhone 15','#c38caa',154,80,0],laptop:['MacBook Air 15″','#81adb8',28,72,0],tablet:['iPad Air','#9992d4',-25,80,0],watch:['Apple Watch Ultra 2','#da9964',-24,74,0],buds:['AirPods Pro','#adb7a1',-18,76,0],"boombox": ["Taşınabilir radyo", "#c1d5f9", 24, 76, 0], "camera": ["Körüklü kamera", "#e5bba6", 24, 74, 0], "chair": ["Dokuma sandalye", "#b4cbb6", 32, 73, 0], "barn-lamp": ["Atölye apliği", "#deb771", 32, 76, 0], "sofa": ["Kadife kanepe", "#d7adbd", 25, 76, 0], "prism": ["Prizma lamba", "#c1aacf", 22, 78, 0], "shoe": ["Örgü koşu ayakkabısı", "#bbd2da", -35, 75, 0], "chrono": ["Kronograf", "#cfb590", 15, 72, 0]};
+const id=new URLSearchParams(location.search).get('id');
+document.body.classList.toggle('day',new URLSearchParams(location.search).get('theme')==='light');
+const item=Object.hasOwn(finishes,id)?id:'phone-pro';
+const [name,glow,start,tilt,front]=finishes[item];
+const model=document.querySelector('#model'),still=document.querySelector('#still'),spin=document.querySelector('#spin'),frame=document.querySelector('#frame'),status=document.querySelector('#status');
+document.body.style.setProperty('--glow',glow);
+model.alt=name+' üç boyutlu modeli. Döndürmek için sürükle, yakınlaştırmak için iki parmak kullan.';
+still.src='posters/'+item+'.webp';
+let angle=start, pitch=tilt, zoom=1, fallback=true, failed=false, radius=0;
+const details={'phone-pro':['Kameralar',-.24,.31,.35,-16,83],'phone-pink':['Kameralar',.24,.31,-.35,165,83],laptop:['Klavye',0,-.3,.12,13,45],tablet:['Ekran',0,.08,.35,4,85],watch:['Kadran',0,.02,.39,-10,83],buds:['Kulaklık',-.18,.28,.18,-14,80],"boombox": ["Izgara", 0.25, 0, 0.43, 24, 76], "camera": ["Objektif", 0, 0.33, 0.37, 24, 74], "chair": ["Döşeme", 0, 0.13, 0.18, 32, 73], "barn-lamp": ["Şapka", 0, -0.14, 0.15, 32, 76], "sofa": ["Minder", 0.16, 0.02, 0.3, 25, 76], "prism": ["Cam", 0, 0.18, 0.12, 22, 78], "shoe": ["Saya", 0, 0.12, 0.1, -35, 75], "chrono": ["Kadran", 0, 0.16, 0.24, 15, 72]};
+const [detail,dx,dy,dz,detailAngle,detailPitch]=details[item];
+const focusButton=document.querySelector('#focus');focusButton.textContent='⌖  '+detail;focusButton.setAttribute('aria-label',detail+' yakın plan');
+function centerTarget(){if(!fallback)model.cameraTarget='auto auto auto'}
+focusButton.onclick=()=>{
+ if(!fallback&&!model.loaded)return;
+ if(!fallback){const c=model.getBoundingBoxCenter(),d=model.getDimensions();model.cameraTarget=[c.x+dx*d.x,c.y+dy*d.y,c.z+dz*d.z].map(n=>n+'m').join(' ')}
+ angle=detailAngle;pitch=detailPitch;zoom=1.85;pose();
+};
+function showFrame(){
+ const i=((Math.round(angle/15)%24)+24)%24;
+ frame.style.backgroundPosition=(i%6)*20+'% '+Math.floor(i/6)*100/3+'%';
+ frame.style.transform='scale('+zoom+')';spin.setAttribute('aria-valuenow',String(((Math.round(angle)%360)+360)%360));
+}
+function pose(){
+ if(fallback){showFrame();return}
+ model.cameraOrbit=angle+'deg '+pitch+'deg '+(radius?radius/zoom+'m':'105%');
+}
+function sync(){if(!model.loaded||fallback)return;const orbit=model.getCameraOrbit();angle=orbit.theta*180/Math.PI;pitch=orbit.phi*180/Math.PI;if(radius)zoom=radius/orbit.radius}
+const atlas=new Image();
+function presentFrames(){if(!fallback||!atlas.naturalWidth)return;frame.style.backgroundImage='url("'+atlas.src+'")';spin.hidden=false;still.hidden=true;showFrame()}
+atlas.onload=presentFrames;atlas.onerror=()=>{if(failed)status.textContent='3B görünüm yüklenemedi.'};atlas.src='turns/'+item+'.webp';
+function useFrames(){failed=true;fallback=true;model.hidden=true;status.textContent='';presentFrames()}
+function presentModel(){
+ if(failed||!model.loaded||touches.size||!fallback)return;
+ fallback=false;spin.hidden=true;still.hidden=true;model.style.opacity=1;
+ model.jumpCameraToGoal();radius=model.getCameraOrbit().radius;pose();model.jumpCameraToGoal();status.textContent='';
+}
+model.style.opacity=0;
+model.addEventListener('load',()=>{
+ presentModel();
+ const choices=model.availableVariants || [], picker=document.querySelector('#finish-switch select');
+ if(choices.length>1){
+   const labels={'Mango Velvet':'Mango kadife','Peacock Velvet':'Petrol kadife','Champagne':'Şampanya','Navy':'Lacivert','Gray':'Gri','Black':'Siyah','Pale Pink':'Pudra','Surgical White':'Beyaz','Midnight Gold':'Gece altını','Commerce Green':'Yeşil','Khronos Red':'Kırmızı','beach':'Kumsal','midnight':'Gece','street':'Sokak'};
+   for(const name of choices) picker.add(new Option(labels[name]||name,name));
+   picker.add(new Option('Özgün yüzey',''),0); picker.value=model.variantName || '';
+   picker.onchange=()=>{model.variantName=picker.value || null};
+   document.querySelector('#finish-switch').hidden=false;
+ }
+});
+model.addEventListener('error',useFrames);
+for(const b of document.querySelectorAll('[data-angle]'))b.onclick=()=>{centerTarget();angle=front+Number(b.dataset.angle);pitch=90;zoom=1;pose()};
+for(const [key,change] of [['plus',.17],['minus',-.17]])document.getElementById(key).onclick=()=>{sync();zoom=Math.max(.72,Math.min(1.65,zoom+change));pose()};
+document.querySelector('#reset').onclick=()=>{centerTarget();angle=start;pitch=tilt;zoom=1;pose()};
+const touches=new Map();
+function spacing(){const [a,b]=Array.from(touches.values());return Math.hypot(a.x-b.x,a.y-b.y)}
+spin.onpointerdown=e=>{touches.set(e.pointerId,{x:e.clientX,y:e.clientY});spin.setPointerCapture(e.pointerId)};
+spin.onpointermove=e=>{const old=touches.get(e.pointerId);if(!old)return;
+ const before=touches.size===2?spacing():0;touches.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(before>0)zoom=Math.max(.72,Math.min(1.85,zoom*spacing()/before));else angle-=(e.clientX-old.x)*.72;showFrame()};
+spin.onpointerup=spin.onpointercancel=e=>{touches.delete(e.pointerId);presentModel()};
+spin.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();angle+=e.key==='ArrowRight'?15:-15;showFrame()}};
+const probe=document.createElement('canvas');const gl=probe.getContext('webgl2');if(!gl){useFrames()}else{
+ gl.getExtension('WEBGL_lose_context')?.loseContext();
+ model.setAttribute('camera-orbit',start+'deg '+tilt+'deg 105%');model.setAttribute('src',item+'.glb');
+ const script=document.createElement('script');script.type='module';script.src='model-viewer.min.js';script.onerror=useFrames;document.head.append(script);
+}
+</script></body></html>
